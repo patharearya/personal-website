@@ -17,7 +17,7 @@ const PROP = {
 }
 root.innerHTML = `<main><section class="front"><header><p>${person.seeking}</p><a href="${person.cv}" download>Résumé</a><a href="${person.github}" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:${person.email}">Email</a></header>
 <div class="hello"><div><h1>Arya <br>Pathare</h1><p class="lead">${about.lead}</p></div><figure class="album"><div class="stack-of">${photos.map((p, i) => `<img ${i ? 'data-src' : 'src'}="/media/album/${p.file}.webp" alt="${p.alt}" width="${p.width}" height="1240">`).join('')}</div>
-<figcaption><span class="cap"></span><button type="button" class="pause">Pause</button><button type="button" class="next">Next photo</button><small>Pokémon © Nintendo / Creatures / GAME FREAK. Fan edits by me.</small></figcaption></figure></div>
+<figcaption><span class="cap"></span><button type="button" class="pause">Pause</button><button type="button" class="next">Next photo</button></figcaption></figure></div>
 <nav class="doors" aria-label="Projects">${projects.map((p) => `<a class="door" href="#${p.id}" style="${css(p.id)}">${p.title}</a>`).join('')}</nav></section>
 <section class="room been" id="been" data-name="Where I’ve been"><h2>Where I’ve been</h2><p class="more">${about.more[0]}</p><ol>${moments.map((m) => `<li><h3>${m.title}</h3><p>${m.where}<br>${m.when}</p><p>${m.line}</p></li>`).join('')}</ol></section>
 ${projects.map((p, i) => `<section class="room ${p.id} ${i % 2 ? 'flip' : ''} ${p.title.length > 16 ? 'long' : ''}" data-name="${p.title}" id="${p.id}" style="${css(p.id)}">${p.id === 'finder' ? '<canvas class="river" aria-hidden="true"></canvas>' : p.id === 'aqua' ? '<div class="pins" aria-hidden="true"></div>' : ''}<div class="head"><h2>${p.title}</h2><div class="prop">${PROP[p.id]}</div></div>

@@ -178,8 +178,7 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
   sites in the rooms carry a small arrow and open in a new tab.
 - **Focus:** a 3px outline in the current text colour.
 - **Photo album:** a stack of six tilted prints, the next two showing behind.
-  Below it are the caption, Pause, Next photo and the Pokémon credit line. Photos
-  are in `public/media/album/`; their order, captions and alt text are in
+  Below it are the caption, Pause and Next photo. Photos are in `public/media/album/`; their order, captions and alt text are in
   `src/content.ts`. Clicking the stack also moves on.
 
 ## Do
@@ -189,7 +188,7 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Check text contrast is at least 4.5:1 before using a colour pair.
 - Keep doors plain: name and colour only.
 - Show album photos whole and unretouched. Arya edited a Pokémon into each one, so
-  cropping could cut it off. Keep the credit line with them.
+  cropping could cut it off.
 - Keep the Finder's wording positive. Touching a dot is a find, not a rejection.
 
 ## Don't
