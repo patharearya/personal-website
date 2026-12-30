@@ -1,7 +1,7 @@
 import '@fontsource-variable/funnel-display'
 import './base.css'
 import './site.css'
-import { person, about, moments, projects, root, $, $$, links, contact, video, meta, playInView, frames, reduced, clamp } from './shared.js'
+import { person, about, moments, projects, root, $, $$, links, contact, video, playInView, frames, reduced, clamp } from './shared.js'
 import { roomCommand, PAINT } from './roomcmd.js'
 
 const COLOR = { scout: ['#7a55d1', '#fff'], voice: ['#0d6b38', '#fff'], aqua: ['#8fd3ff', '#04263f'], finder: ['#0a0f16', '#ffb36b'], agent: ['#2a2be0', '#fff'] }

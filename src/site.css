@@ -1,4 +1,4 @@
-:root { --out: cubic-bezier(0.16, 1, 0.3, 1); --pad: clamp(18px, 3vw, 44px); --dot: #ff5c38; }
+:root { --out: cubic-bezier(0.16, 1, 0.3, 1); --pad: clamp(18px, 3vw, 44px); }
 html { background: #fff; }
 body { font: 1.125rem/1.5 'Funnel Display Variable', system-ui, sans-serif; color: #111; overflow-x: clip; }
 ::selection { background: #111; color: #fff; }

@@ -1,6 +1,6 @@
 # Profile: Arya Pathare
 
-Sources: resume (`Pathare_Arya_Resume_10-16-2026_v2.pdf`, 16 Oct 2026), GitHub
+Sources: resume (`public/Arya-Pathare-Resume.pdf`, 24 Nov 2026), GitHub
 `patharearya` (read 22 Oct 2026 via `gh`), Aqua Static team repo
 `arham-hi/AquaStatic-HackNC2026`, LinkedIn export (`Profile.pdf`, received 22
 Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
@@ -9,16 +9,17 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
 
 - **Name:** Arya Pathare
 - **Location:** Apex, NC
-- **Email:** patharearya@gmail.com · phone on resume (do not publish without asking)
-- **Links:** linkedin.com/in/arya-pathare · github.com/patharearya
+- **Email:** patharearya@gmail.com · phone only in the resume PDF, not on the page (BRIEF.md D29)
+- **Links:** linkedin.com/in/arya-pathare · github.com/patharearya ·
+  arya-pathare.vercel.app
 - **Spoken languages:** English, Hindi, Marathi
 
 ## Education
 
 - **UNC Chapel Hill**, B.S. Computer Science, minor in Data Science. Expected
   May 2028. GPA 3.59.
-  Courses: Data Structures and Analysis, Systems Fundamentals, Foundations of
-  Programming, Computer Organization, Discrete Math, Linear Algebra, Intro to
+  Courses: Data Structures and Analysis, Systems Fundamentals, Computer
+  Organization, Discrete Math, Linear Algebra, Intro to
   Data Science, Ethics of AI.
 - **Wake Technical Community College**, Associate in Science, Aug 2022 – May
   2025. GPA 3.87, President's List, 60 credits transferred. (Taken alongside
@@ -47,7 +48,7 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
   app, API routes and database; built the 3D map with MapLibre GL and
   Three.js; refined the UI; made the demo video.
 - **Links:** live at aqua-static-hack-nc-2026-pied.vercel.app; repo
-  `arham-hi/AquaStatic-HackNC2026`; Devpost (URL not found yet).
+  `arham-hi/AquaStatic-HackNC2026`; Devpost devpost.com/software/aquastatic.
 - **Commits:** Arya is the top committer: 22 of 47 (Aadee Chheda 16, arham-hi
   7, nialexis 2). They are authored as "AryaPathare <apathare@unc.edu>", an
   email not linked to the `patharearya` account, so GitHub doesn't credit
@@ -57,7 +58,6 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
   UI simplification, Gemini timeouts and fallbacks, and Transit map fixes.
 - **Fix:** add apathare@unc.edu under GitHub Settings → Emails. GitHub then
   credits past commits to the account.
-- The repo has no screenshots; capture them from the live site.
 
 ### 2. Internship & Research Finder — Oct 2026
 - **What:** every open US internship and funded research programme, read from
@@ -65,6 +65,8 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
   About 11,100 open postings from about 1,030 employers, out of 2,205 boards
   watched. Updated automatically 4–5 times a day by GitHub Actions. A planner
   syncs to the student's own Google Drive; no server, no database, no AI.
+  The site leaves out "several times a day" because the data last updated on
+  10 Nov 2026 when it was checked.
 - **Proof of care:** 297-posting hand-labelled sample, 39 JUnit tests, every
   rejected posting logged with its reason, polite crawling (robots.txt,
   backoff).
@@ -88,15 +90,27 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
 - **Assets:** `brag-output/brag.mp4` (20 s) and `brag.jpg`;
   `frontend/static/paper-p1.png`.
 
-### 4. Excel Voice — not on resume
+### 4. Excel Voice — Oct 2026
 - **What:** a free voice side panel for desktop Excel. Say "make column C
   currency and bold the header row", see a preview with the cells selected,
   press Enter. Office.js + Groq Whisper + Groq LLM. Nothing changes until
   approved; keeps its own undo because Excel's Ctrl+Z can't undo add-in
   changes. Never guesses at commands it doesn't know.
+- **Proof of care (resume):** every LLM command is checked against a strict
+  schema (Zod); an evaluation set runs each case 3 times per model.
 - **Status:** early working prototype. About 18 commits.
-- **Links:** repo `patharearya/excel-voice`; installer on GitHub Pages.
+- **Links:** repo `patharearya/excel-voice`; installer and demo video
+  (patharearya.github.io/excel-voice/brag.mp4) on GitHub Pages.
 - **Assets:** `brag-output/brag.mp4` (21 s) and `brag.jpg`; add-in icons.
+
+### 5. Scout — Dec 2026, not on resume
+- **What:** a small creature in the corner of Chrome that says when Claude has
+  finished, has a question, or needs permission. Permission requests can be
+  answered from any tab. A yes allows something once only, and a request too
+  long to show in full sends you to Claude instead.
+- **Stack:** JavaScript, Chrome extension, Node.js, Playwright.
+- **Links:** repo `patharearya/scout`; demo video
+  patharearya.github.io/scout/scout-demo.mp4.
 
 ## Experience
 
@@ -123,7 +137,8 @@ Every project shows its work instead of asking to be trusted:
   as suggestions;
 - Excel Voice previews every change and refuses to guess;
 - Aqua Static's assistant cites its sources, says when it doesn't know, and
-  "does not fake live buses".
+  "does not fake live buses";
+- Scout shows a permission request in full or sends you to Claude.
 
 Possible positioning: *builds AI tools that show their work.*
 

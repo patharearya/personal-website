@@ -10,7 +10,7 @@ assert.equal(roomCommand('Make the room pink.').color, 'pink'); assert.equal(roo
 
 const url = process.argv[2] ?? 'http://localhost:5173/', out = process.argv[3] ?? 'review'; mkdirSync(out, { recursive: true })
 const norm = (s) => s.replace(/\s+/g, ' ')
-const want = [person.name, person.seeking, person.email, about.lead, ...about.more, ...moments.flatMap((m) => [m.when, m.title, m.where, m.line]), ...projects.flatMap((p) => [p.title, p.when, p.award, p.claim, p.note.replace(' several times a day', ''), p.stack, ...p.links.map((l) => l.label)])].filter(Boolean)
+const want = [person.name, person.seeking, person.email, about.lead, ...about.more, ...moments.flatMap((m) => [m.when, m.title, m.where, m.line]), ...projects.flatMap((p) => [p.title, p.when, p.award, p.claim, p.note, p.stack, ...p.links.map((l) => l.label)])].filter(Boolean)
 const hrefs = [`mailto:${person.email}`, person.cv, person.linkedin, person.github, ...projects.flatMap((p) => p.links.map((l) => l.href))]
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 let bad = 0

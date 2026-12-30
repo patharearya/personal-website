@@ -113,6 +113,15 @@ measurement that settled it.
   (scrollWidth 2392 at a 1965 px viewport). `.has-motion .been__pin` now clips
   it; scrollWidth equals clientWidth. This bug is also on the live site.
 
+---
+
+**Everything above is about earlier versions of the site**, last seen in commit
+`b10ac48`. The scripts, captures and source files those entries name are gone
+from the current tree but remain in git history. Entries below are about the
+current site, "Five rooms".
+
+---
+
 ## 2026-12-30: Phone taps on the Finder dots found nothing (new site, local)
 
 - **Broke:** tapping the river of dots on a phone-size page left the count unset;

@@ -1,8 +1,6 @@
 import * as c from './content.ts'
 
-export const { person, about, moments } = c
-// The finder's data last updated on 10 Nov 2026, so "several times a day" is left out here.
-export const projects = c.projects.map((p) => ({ ...p, note: p.note.replace(' several times a day', '') }))
+export const { person, about, moments, projects } = c
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const root = document.getElementById('root')
 export const $ = (s, r = document) => r.querySelector(s)
@@ -16,7 +14,6 @@ export const down = icon('M8 2v9M4 7.5 8 11.500l4-4M3 14.200h10')
 export const links = (p) => `<p class="links">${p.links.map((l) => `<a href="${l.href}" target="_blank" rel="noreferrer">${l.label}${out}</a>`).join('')}</p>`
 export const contact = () => `<p class="links"><a href="mailto:${person.email}">${person.email}</a><a href="${person.cv}" download>Résumé${down}</a><a href="${person.linkedin}" target="_blank" rel="noreferrer">LinkedIn${out}</a><a href="${person.github}" target="_blank" rel="noreferrer">GitHub${out}</a></p>`
 export const video = (p) => `<video muted playsinline preload="none" poster="${p.image}" src="${p.video}" data-start="${p.start ?? 0}" aria-label="${p.imageAlt.replaceAll('"', '&quot;')}"${reduced ? ' controls' : ''}></video>`
-export const meta = (p) => [p.when, p.award].filter(Boolean).join(' · ')
 
 // Clips loop from their start mark, not 0 (the finder's opens on a count-up).
 export function play(v) {

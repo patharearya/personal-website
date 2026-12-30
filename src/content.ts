@@ -123,7 +123,7 @@ export const projects: Project[] = [
     when: 'Oct 2026',
     claim:
       'Live internships and funded research programmes, read straight from employers’ own job boards and federal APIs, grouped by major.',
-    note: 'A Java pipeline pulls about 11,000 postings from 2,200+ boards several times a day, and logs every one it rejects.',
+    note: 'A Java pipeline pulls about 11,000 postings from 2,200+ boards, and logs every one it rejects.',
     stack: 'Java · JavaScript · GitHub Actions · Google Drive API',
     links: [
       { label: 'Live site', href: 'https://patharearya.github.io/internship-tracker/' },
