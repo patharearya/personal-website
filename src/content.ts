@@ -68,6 +68,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'scout',
+    title: 'Scout',
+    when: 'Dec 2026',
+    claim:
+      'A small creature in the corner of Chrome that tells you when Claude has finished, has a question, or needs permission.',
+    note: 'Answer permission requests from any tab. Yes only ever allows something once, and a request too long to show in full sends you to Claude instead.',
+    stack: 'JavaScript · Chrome extension · Node.js · Playwright',
+    links: [
+      { label: 'Demo with sound', href: 'https://patharearya.github.io/scout/scout-demo.mp4' },
+      { label: 'Code', href: 'https://github.com/patharearya/scout' },
+    ],
+    image: '/media/scout.jpg',
+    imageAlt: 'Scout, a round purple creature wearing orange headphones, beside the line "Tells you when Claude needs you."',
+    video: '/media/scout.mp4',
+  },
+  {
     id: 'voice',
     title: 'Excel Voice',
     when: 'Oct 2026 · prototype',

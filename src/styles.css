@@ -439,7 +439,7 @@ video {
   }
 }
 
-/* Wide screens without the curved scene: all four projects fit as a grid. */
+/* Wide screens without the curved scene: the projects fit as a grid. */
 @media (min-width: 900px) {
   html:not(.has-motion) .strip__ring {
     display: grid;

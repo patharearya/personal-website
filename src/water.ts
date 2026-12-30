@@ -37,7 +37,7 @@ float rope(float x, vec2 m) {
   float surface = 0.64 + 0.006 * sin(x * 7.0 + t * 0.5);
   float y = mix(about, lanes, band(0.35, 1.0, phase));
   y = mix(y, arc, band(1.75, 2.05, phase));
-  y = mix(y, surface, band(2.75, 3.0, phase));
+  y = mix(y, surface, band(2.8, 3.0, phase));
   float d = x - m.x;
   return y - 0.05 * act * exp(-d * d * 40.0) * sign(m.y - y + 0.0001);
 }
@@ -75,7 +75,7 @@ void main() {
 
   // Depth: brighter toward the surface (top), darker at the floor; contact dims.
   float surfaceGlow = mix(0.55, 1.0, gl_FragCoord.y / res.y);
-  float dim = 1.0 - 0.6 * band(2.75, 3.0, phase);
+  float dim = 1.0 - 0.6 * band(2.8, 3.0, phase);
   vec3 deep = vec3(0.84, 0.79, 0.7);
   vec3 water = vec3(0.92, 0.88, 0.81);
   vec3 col = mix(deep, water, surfaceGlow * 0.8);
