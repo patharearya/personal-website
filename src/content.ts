@@ -44,7 +44,7 @@ export const moments: Moment[] = [
     when: 'Since 2021',
     title: 'Math tutor',
     where: 'Apex, NC',
-    line: 'Five years of grades 6–12 math, paced to each student’s gaps.',
+    line: 'Five years of grades 6–12 math, tailored to each student’s pace and gaps.',
   },
 ]
 
