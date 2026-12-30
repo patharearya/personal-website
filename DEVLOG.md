@@ -112,3 +112,15 @@ measurement that settled it.
 - **Second, separate bug:** the scrollbar was the pinned Where I've been track
   (scrollWidth 2392 at a 1965 px viewport). `.has-motion .been__pin` now clips
   it; scrollWidth equals clientWidth. This bug is also on the live site.
+
+## 2026-12-30: Phone taps on the Finder dots found nothing (new site, local)
+
+- **Broke:** tapping the river of dots on a phone-size page left the count unset;
+  moving a mouse through it worked.
+- **First thought:** the taps were landing beside the river, which had shifted
+  down when the box of finds made the heading area taller.
+- **Settled by:** the river had shifted, and that was fixed too, but a quick tap
+  fires pointerdown and pointerleave before the next frame, so the position was
+  cleared before anything was drawn. It is now cleared after a draw. The tap
+  check in `scripts/check.mjs` fails on the build before both fixes and passes
+  now; the two were not tested separately.

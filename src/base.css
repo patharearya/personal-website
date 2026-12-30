@@ -1,0 +1,18 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, video, canvas { display: block; }
+video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+h1, h2, h3 { text-wrap: balance; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 0.8em; height: 0.8em; margin-left: 0.3em; vertical-align: -0.02em; }
+.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.links a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; padding: 0.35rem 0; }
+.links a:hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

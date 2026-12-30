@@ -14,7 +14,7 @@ export const about = {
   lead:
     'Hey! My name is Arya. I study computer science at UNC Chapel Hill, with a minor in data science. I’m a full-stack AI programmer who is interested in turning messy, real-world input and data into something useful and honest that people around the world can use.',
   more: [
-    'Before most of this, my place was in the pool. I captained the varsity swim team at Enloe High School, swam on its school-record 200-yard medley relay, and still swim with UNC Club Swimming.',
+    'Before computer science, my place was in the pool. I captained the varsity swim team at Enloe High School, swam on its school-record 200-yard medley relay, and still swim with UNC Club Swimming.',
   ],
 }
 
@@ -31,7 +31,7 @@ export const moments: Moment[] = [
   {
     when: 'Jun – Jul 2026',
     title: 'AI intern',
-    where: 'Fucient Consulting, Pune',
+    where: 'Fucient Consulting, Raleigh, NC',
     line: 'Wired LLM APIs into working exercises with secure key handling, and debugged alongside the other interns.',
   },
   {
@@ -90,8 +90,11 @@ export const projects: Project[] = [
     claim:
       'Talk to desktop Excel. Say “make column C currency and bold the header row”, check the preview, press Enter.',
     note: 'Every change is previewed with its cells selected, and anything it doesn’t understand gets “I didn’t catch a command in that.”',
-    stack: 'TypeScript · Office.js · Groq',
-    links: [{ label: 'Code', href: 'https://github.com/patharearya/excel-voice' }],
+    stack: 'TypeScript · Office.js · Groq · Zod · Render',
+    links: [
+      { label: 'Demo video', href: 'https://patharearya.github.io/excel-voice/brag.mp4' },
+      { label: 'Code', href: 'https://github.com/patharearya/excel-voice' },
+    ],
     image: '/media/voice.jpg',
     imageAlt: 'Excel with the Excel Voice panel showing "Will change" before applying: "Nothing changes until you approve it."',
     video: '/media/voice.mp4',
@@ -104,9 +107,10 @@ export const projects: Project[] = [
     claim:
       'A live 3D map of UNC where students post what they need in plain English, plus an AI campus radio station voiced by ElevenLabs.',
     note: 'I proposed the concept, built the Next.js app, API and database, and made the 3D campus map.',
-    stack: 'TypeScript · Next.js · Three.js · Gemini · ElevenLabs',
+    stack: 'TypeScript · Next.js · MapLibre GL · Gemini · ElevenLabs · Tiger Data',
     links: [
       { label: 'Live demo', href: 'https://aqua-static-hack-nc-2026-pied.vercel.app' },
+      { label: 'Devpost', href: 'https://devpost.com/software/aquastatic' },
       { label: 'Code', href: 'https://github.com/arham-hi/AquaStatic-HackNC2026' },
     ],
     image: '/media/aqua.jpg',

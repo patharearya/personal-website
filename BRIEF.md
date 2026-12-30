@@ -28,7 +28,7 @@ Superseded answers are struck through, not deleted.
 | D12 | Hero photo | Placeholder silhouette, clearly marked, until Arya supplies a photo. |
 | D13 | Visual motif | Swimming, used lightly: underwater light behind ABOUT ME, lane-line dividers. No wave animations everywhere. |
 | D14 | Public contact | Email (patharearya@gmail.com), LinkedIn, GitHub, CV download. No phone number. |
-| D15 | Fucient dates | Use the resume: AI Intern, Fucient Consulting, Pune, India, Jun – Jul 2026. |
+| D15 | Fucient dates | Use the resume: AI Intern, Fucient Consulting, Raleigh, NC, Jun – Jul 2026. |
 | D16 | Health thread | ~~One line in About (EMT, HOSA).~~ Dropped by D18: health items are LinkedIn-only. |
 | D17 | Non-tech items | ~~Experience: Fucient, tutoring, District C. About: swim captain, EMT, HOSA.~~ Superseded by D18. Experience: Fucient, math tutoring. About: swim team captain and school-record medley relay, club swimming at UNC, NHS chapter president, English/Hindi/Marathi. |
 | D18 | Resume vs LinkedIn | Keep the site in line with the resume. LinkedIn-only items (District C, EMT, HOSA, Red Cross, Spanish, extra certifications) are left out. |

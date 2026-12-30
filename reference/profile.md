@@ -100,7 +100,7 @@ Oct 2026; see "From LinkedIn only" and "Conflicts" at the end).
 
 ## Experience
 
-- **AI Intern, Fucient Consulting** (Pune, India), Jun – Jul 2026. Integrated
+- **AI Intern, Fucient Consulting** (Raleigh, NC), Jun – Jul 2026. Integrated
   LLM APIs into AI application exercises with secure key management; compared
   approaches and debugged with a team of interns.
 - **Private Math Tutor**, self-employed, Apex NC, 2021 – present. Grades 6–12
@@ -163,7 +163,7 @@ HOSA, Red Cross) alongside the AI work.
 
 | Item | Resume | LinkedIn |
 |---|---|---|
-| Fucient role | AI Intern, Pune, India, Jun – Jul 2026 | Intern, United States, Sep 2025 – present, "trainee programmer" |
+| Fucient role | AI Intern, Raleigh, NC, Jun – Jul 2026 | Dates resolved: Arya confirmed on 30 Dec 2026 that LinkedIn also says Jun – Jul |
 | Major | B.S. Computer Science, minor Data Science | Headline agrees; Summary says "planning to major in Data Science" |
 | Wake Tech | 60 credits transferred, GPA 3.87 | No details |
 
