@@ -53,14 +53,14 @@ kept on the local branch `portfolio-versions`; version 11 became the site.
 
 | # | Question | Decision |
 |---|---|---|
-| D24 | Look and order | Five rooms: a white front page with a coloured door per project, then Where I've been, Scout, Excel Voice, Aqua Static, Finder, Agent, Let's talk. See `DESIGN.md`. |
+| D24 | Look and order | Five rooms: a white front page with a coloured door per project, then Where I've been, Scout, Excel Voice, Aqua Static, Finder, Agent, Let's connect. See `DESIGN.md`. |
 | D25 | Stack | Vite and plain JavaScript. React, GSAP and Lenis removed. |
 | D26 | Projects | One full-screen room each, with one toy based on how the project behaves. Touching the Finder's dots must feel positive, never like a rejection. |
 | D27 | Swimming | One short paragraph in Where I've been. No longer a visual motif. |
 | D28 | Scout | Included although it isn't on the résumé. Its facts come from its own repo. |
 | D29 | Phone number | May stay in the downloadable résumé. Still not shown on the page itself. |
 | D30 | ECHO reference | Dropped, and its notes, video and frames deleted. |
-| D31 | Front page photos | An album of six of Arya's own photos, each with a Pokémon Arya edited in, shuffling every 1.5 seconds. Replaces the cut-out portrait. Originals are kept outside this public repo. |
+| D31 | Front page photos | An album of six of Arya's own photos, each with a Pokémon Arya edited in, shuffling every 2.3 seconds, with no buttons. Replaces the cut-out portrait. Originals are kept outside this public repo. |
 
 ## Still open
 

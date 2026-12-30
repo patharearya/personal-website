@@ -33,8 +33,11 @@ const rooms = async (part) => {
   p.setDefaultTimeout(8000); await p.goto(url); await p.waitForSelector('.tabs button[aria-current]', { state: 'attached' }); await p.waitForTimeout(800)
   const now = () => p.locator('.tabs [aria-current]').innerText(), tab = async (n) => { await p.locator('.tabs button').nth(n).click(); await p.waitForTimeout(1600) }
   if (part === 'doors') {
-  const names = await p.locator('.tabs span').allInnerTexts(); ok(names[1] === 'Where I’ve been' && names.at(-1) === 'Let’s talk', `tab order: ${names}`)
-  for (const [i, x] of projects.entries()) { await tab(0); await p.locator('.door').nth(i).click(); await p.waitForTimeout(1600); ok(await now() === x.title, `door ${x.title} opened ${await now()}`) }
+  const names = await p.locator('.tabs span').allInnerTexts(); ok(names[1] === 'Where I’ve been' && names.at(-1) === 'Let’s connect', `tab order: ${names}`)
+  for (const [i, x] of projects.entries()) { await tab(0); await p.locator('.door').nth(i).click(); await p.waitForTimeout(1600); ok(await now() === x.title, `door ${x.title} opened ${await now()}`)
+    // a finished room must stay whole for about one notch of the wheel
+    await p.mouse.move(700, 450); await p.mouse.wheel(0, 90); await p.waitForTimeout(250)
+    const at = await p.evaluate((id) => { const r = document.getElementById(id); return [r.getBoundingClientRect().top, r.nextElementSibling.getBoundingClientRect().top - innerHeight].map(Math.round) }, x.id); ok(at[0] === 0 && at[1] >= 0, `${x.title} was covered too soon: ${at}`) }
   }
   if (part === 'scout') {
   for (const c of await p.locator('.chips button').allInnerTexts()) ok(roomCommand(c), `example not understood: ${c}`)
@@ -60,9 +63,11 @@ const album = async () => {
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto(url); await p.mouse.move(5, 5)
   const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m) } }, cap = () => p.locator('.cap').innerText()
   ok(await p.waitForFunction((c) => document.querySelector('.cap')?.textContent === c, photos[1].caption, { timeout: 6000 }).then(() => true, () => false), 'album did not move on by itself')
-  await p.locator('.pause').click(); await p.mouse.move(5, 5); await p.waitForTimeout(4500); ok(await cap() === photos[1].caption, 'album moved while paused')
-  const seen = []; for (const _ of photos) { await p.locator('.next').click(); await p.waitForTimeout(600); seen.push(await cap()) }
-  ok(new Set(seen).size === photos.length && seen.at(-1) === photos[1].caption, `album order: ${seen}`)
+  const front = p.locator('.stack-of img[aria-hidden="false"]'), size = () => front.evaluate((i) => +getComputedStyle(i).scale)
+  await front.hover(); await p.waitForTimeout(700); const held = await cap(); ok(await size() > 1.04, `the hovered photo did not pop out: ${await size()}`)
+  await p.waitForTimeout(3500); ok(await cap() === held, 'album moved while hovered')
+  const seen = []; for (const _ of photos) { await p.locator('.stack-of').click(); await p.waitForTimeout(600); seen.push(await cap()) }
+  ok(new Set(seen).size === photos.length && seen.at(-1) === held, `album order: ${seen}`)
   ok(await p.evaluate(() => [...document.querySelectorAll('.stack-of img')].every((i) => i.naturalWidth)), 'an album photo is missing'); await p.close(); console.log('done album')
 }
 const guard = (job) => job.catch((e) => { bad++; console.log('FAIL', e.message.split('\n').slice(0, 4).join(' '), e.stack.match(/check.mjs:\d+/)?.[0]) })

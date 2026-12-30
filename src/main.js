@@ -15,21 +15,21 @@ const PROP = {
   finder: '<p class="hint" aria-live="off">Run a pointer or finger through the dots to find some openings.</p><div class="found" aria-hidden="true"></div>',
   agent: `<ol class="steps">${['Validate', 'Research', 'Screen', 'Critique', 'Decide'].map((s) => `<li>${s}</li>`).join('')}</ol><div class="row"><button class="btn" type="button">Run the five agents</button><p class="hint verdict" aria-live="polite">A sketch of the steps, not a live run.</p></div>`,
 }
-root.innerHTML = `<main><section class="front"><header><p>${person.seeking}</p><a href="${person.cv}" download>Résumé</a><a href="${person.github}" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:${person.email}">Email</a></header>
-<div class="hello"><div><h1>Arya <br>Pathare</h1><p class="lead">${about.lead}</p></div><figure class="album"><div class="stack-of">${photos.map((p, i) => `<img ${i ? 'data-src' : 'src'}="/media/album/${p.file}.webp" alt="${p.alt}" width="${p.width}" height="1240">`).join('')}</div>
-<figcaption><span class="cap"></span><button type="button" class="pause">Pause</button><button type="button" class="next">Next photo</button></figcaption></figure></div>
+root.innerHTML = `<main><section class="front"><header><a href="${person.cv}" download>Résumé</a><a href="${person.github}" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:${person.email}">Email</a></header>
+<div class="hello"><div><h1>Arya <br>Pathare</h1><p class="lead">${about.lead}</p><p class="seeking">${person.seeking}</p></div><figure class="album"><div class="stack-of">${photos.map((p, i) => `<img ${i ? 'data-src' : 'src'}="/media/album/${p.file}.webp" alt="${p.alt}" width="${p.width}" height="1240">`).join('')}</div>
+<figcaption><span class="cap"></span></figcaption></figure></div>
 <nav class="doors" aria-label="Projects">${projects.map((p) => `<a class="door" href="#${p.id}" style="${css(p.id)}">${p.title}</a>`).join('')}</nav></section>
-<section class="room been" id="been" data-name="Where I’ve been"><h2>Where I’ve been</h2><p class="more">${about.more[0]}</p><ol>${moments.map((m) => `<li><h3>${m.title}</h3><p>${m.where}<br>${m.when}</p><p>${m.line}</p></li>`).join('')}</ol></section>
+<section class="room been" id="been" data-name="Where I’ve been"><h2>Where I’ve been</h2><p class="more">${about.more[0]}</p><ol>${moments.map((m) => `<li><h3>${m.title}</h3><p>${m.when}</p><p>${m.where}</p><p>${m.line}</p></li>`).join('')}</ol></section>
 ${projects.map((p, i) => `<section class="room ${p.id} ${i % 2 ? 'flip' : ''} ${p.title.length > 16 ? 'long' : ''}" data-name="${p.title}" id="${p.id}" style="${css(p.id)}">${p.id === 'finder' ? '<canvas class="river" aria-hidden="true"></canvas>' : p.id === 'aqua' ? '<div class="pins" aria-hidden="true"></div>' : ''}<div class="head"><h2>${p.title}</h2><div class="prop">${PROP[p.id]}</div></div>
 <div class="body">${video(p)}<div class="txt">${p.award ? `<p class="award">${p.award}</p>` : ''}<p class="claim">${p.claim}</p><p>${p.note}</p><p class="small">${p.stack}<br>${p.when}</p>${links(p)}</div></div></section>`).join('')}
-<section class="room end" id="contact" data-name="Let’s talk"><div><h2>Let’s talk.</h2><p class="seek">${person.seeking}</p></div><a class="mail" href="mailto:${person.email}">${person.email}</a><div class="foot">${contact()}<button class="btn" type="button">Copy email</button></div></section></main>`
+<section class="room end" id="contact" data-name="Let’s connect"><div><h2>Let’s connect.</h2><p class="seek">${person.seeking}</p></div><a class="mail" href="mailto:${person.email}">${person.email}</a><div class="foot">${contact()}<button class="btn" type="button">Copy email</button></div></section></main>`
 playInView()
 
 // ---- the album: the top print slides off and goes to the back
 {
-  const album = $('.album'), pile = $('.stack-of'), prints = $$('img', pile), pause = $('.pause'), TILT = [-1.5, 2.5, -3.5, 3, -2.5, 3.5], SLIDE = 420, HOLD = 1500 - SLIDE // a new photo every 1.5s, slide included
-  let top = 0, since = performance.now(), busy = false, paused = false
-  const lay = () => { prints.forEach((p, i) => { const d = (i - top + prints.length) % prints.length; p.style.cssText = `z-index:${prints.length - d};opacity:${d < 3 ? 1 : 0};rotate:${d ? TILT[i] * 1.6 : TILT[i] * 0.5}deg;scale:${1 - Math.min(d, 3) * 0.02}`; p.ariaHidden = d ? 'true' : 'false' }); $('.cap').textContent = photos[top].caption }
+  const pile = $('.stack-of'), prints = $$('img', pile), TILT = [-1.5, 2.5, -3.5, 3, -2.5, 3.5], SLIDE = 420, HOLD = 2300 - SLIDE // a new photo every 2.3s, slide included
+  let top = 0, since = performance.now(), busy = false
+  const lay = () => { prints.forEach((p, i) => { const d = (i - top + prints.length) % prints.length; p.style.cssText = `z-index:${prints.length - d};opacity:${d < 3 ? 1 : 0};pointer-events:${d < 3 ? 'auto' : 'none'};rotate:${d ? TILT[i] * 1.6 : TILT[i] * 0.5}deg;scale:${1 - Math.min(d, 3) * 0.02}`; p.ariaHidden = d ? 'true' : 'false' }); $('.cap').textContent = photos[top].caption }
   const next = async () => {
     const to = prints[(top + 1) % prints.length]
     if (busy || !to.complete || !to.naturalWidth) return
@@ -40,18 +40,14 @@ playInView()
   lay()
   const load = () => prints.forEach((p) => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src } }) // after the first print, so it is never held up
   if (document.readyState === 'complete') load(); else addEventListener('load', load)
-  pile.onclick = next; $('.next').onclick = next
-  if (reduced) pause.remove()
-  else {
-    pause.onclick = () => { paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; since = performance.now() }
-    const hovered = () => pile.matches(':hover') && matchMedia('(hover: hover)').matches
-    setInterval(() => { if (paused || document.hidden || scrollY > innerHeight / 2 || hovered() || album.querySelector(':focus-visible')) since = performance.now(); else if (performance.now() - since > HOLD) next() }, 40)
-  }
+  pile.onclick = next
+  const held = () => matchMedia('(hover: hover)').matches && $('img:hover', pile) // hovering a photo is how you pause
+  if (!reduced) setInterval(() => { if (document.hidden || scrollY > innerHeight / 2 || held()) since = performance.now(); else if (performance.now() - since > HOLD) next() }, 40)
 }
 
 // ---- moving between rooms: the colour you pick floods the screen, and you are in it
 const front = $('.front'), rooms = [front, ...$$('.room')]
-const bgOf = (r) => getComputedStyle(r).backgroundColor, topOf = (i) => rooms.slice(0, i).reduce((h, r) => h + r.offsetHeight, 0)
+const bgOf = (r) => getComputedStyle(r).backgroundColor, hold = (r) => parseFloat(getComputedStyle(r).marginTop), topOf = (i) => rooms.slice(0, i).reduce((h, r) => h + r.offsetHeight, 0) + rooms.slice(0, i + 1).reduce((h, r) => h + hold(r), 0)
 const fit = () => {
   document.documentElement.classList.remove('stack')
   if (innerWidth <= 860) return
@@ -77,7 +73,7 @@ $$('.door').forEach((a) => (a.onclick = (e) => { if (e.metaKey || e.ctrlKey) ret
 document.body.insertAdjacentHTML('beforeend', `<nav class="tabs" aria-label="Rooms">${rooms.map((r, i) => `<button type="button" style="--bg:${bgOf(r)}"><span>${i ? r.dataset.name : 'Start'}</span></button>`).join('')}</nav>`)
 const tabs = $$('.tabs button')
 tabs.forEach((b, i) => (b.onclick = () => enter(i, b)))
-const where = () => { let k = 0, h = 0; rooms.forEach((r, i) => { if (scrollY + innerHeight * 0.5 >= h) k = i; h += r.offsetHeight }); return k }
+const where = () => { let k = 0, h = 0; rooms.forEach((r, i) => { h += hold(r); if (scrollY + innerHeight * 0.5 >= h) k = i; h += r.offsetHeight }); return k }
 const mark = () => { const k = where(); tabs.forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); $('.tabs').style.setProperty('--on', getComputedStyle(rooms[k]).color) }
 addEventListener('scroll', mark, { passive: true }); mark()
 

@@ -81,7 +81,7 @@ project's colour. Each room has one thing to play with, taken from how the
 project itself behaves.
 
 Page order: Start, Where I've been, Scout, Excel Voice, Aqua Static, Internship
-& Research Finder, AI Investment Research Agent, Let's talk.
+& Research Finder, AI Investment Research Agent, Let's connect.
 
 The site is flat and loud. Colour fills whole screens, type is huge and heavy,
 and there are no cards, gradients or textures.
@@ -100,7 +100,7 @@ take their colours from that pair, so most new elements need no new colour.
 | Aqua Static | `#8fd3ff` | `#04263f` | 9.55 |
 | Internship & Research Finder | `#0a0f16` | `#ffb36b` | 10.90 |
 | AI Investment Research Agent | `#2a2be0` | `#ffffff` | 8.33 |
-| Let's talk | `#ff5c38` | `#180500` | 6.45 |
+| Let's connect | `#ff5c38` | `#180500` | 6.45 |
 
 - **One room, one colour.** A room's door, tab, flood and background always match.
 - Other colours belong to a room's own toy: Scout's body, map pins, the
@@ -113,20 +113,21 @@ One face, Funnel Display Variable, self-hosted through Fontsource.
 
 - Headings are heavy (720), tight (-0.04em) and tightly stacked (0.86).
 - Titles over 16 characters use the smaller `room-title-long` size.
-- The email address in Let's talk is display type:
+- The email address in Let's connect is display type:
   `clamp(1.7rem, 8.05vw, 9.4rem)`, on one line.
 - Below 861px the name is 24vw and room titles are
   `clamp(2.9rem, 14.5vw, 6rem)`.
 
 ## Layout
 
-- **Front:** a top line (what Arya is looking for, Résumé, GitHub, Email), then
-  the name and paragraph beside the photo album, then the row of doors.
+- **Front:** a top line of links (Résumé, GitHub, Email), then the name, paragraph
+  and a small line saying what Arya is looking for, beside the photo album, then the row of doors.
 - **Room:** the title sits beside its toy. Below are the 16:9 video and the
   text: award if there is one, claim, note, stack, date, links. Every second
   project room is mirrored.
 - **Pinned stack:** above 860px each room is exactly one screen tall and the
-  next slides over it. If any room is too tall for the window, all of them
+  next slides over it. A finished room holds still for 100px of
+  scrolling first, so its last lines can be read. If any room is too tall for the window, all of them
   scroll normally instead.
 - **Tabs:** colour tabs on the right edge, one per room. The current one is
   longest, and hovering or focusing shows the name. Rooms keep 5.5rem clear
@@ -152,8 +153,9 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Flood:** clicking a door or tab grows its colour to fill the screen in
   0.56s. The room's parts then rise 70px into place, 55ms apart.
 - **Doors** widen on hover or focus. **Tabs** lengthen.
-- **Album:** every 1.5 seconds the top print slides off to the right in 0.42s and
-  goes to the back. It holds while hovered, paused, off screen or in a hidden tab.
+- **Album:** every 2.3 seconds the top print slides off to the right in 0.42s and
+  goes to the back. Hovering a photo
+  makes it grow 5% and holds the album. It also holds off screen or in a hidden tab.
 - **Videos** open from a cropped window as the room arrives, where the browser
   supports scroll-driven animation. They play only while in view.
 - **Reduced motion:** no flood, no loops, no autoplay. Doors and tabs jump
@@ -178,7 +180,7 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
   sites in the rooms carry a small arrow and open in a new tab.
 - **Focus:** a 3px outline in the current text colour.
 - **Photo album:** a stack of six tilted prints, the next two showing behind.
-  Below it are the caption, Pause and Next photo. Photos are in `public/media/album/`; their order, captions and alt text are in
+  Below it is the caption. Arya chose to have no buttons. Photos are in `public/media/album/`; their order, captions and alt text are in
   `src/content.ts`. Clicking the stack also moves on.
 
 ## Do

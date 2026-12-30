@@ -14,7 +14,7 @@ export const about = {
   lead:
     'Hey! My name is Arya. I study computer science at UNC Chapel Hill, with a minor in data science. I’m a full-stack AI programmer who is interested in turning messy, real-world input and data into something useful and honest that people around the world can use.',
   more: [
-    'Before computer science, my place was in the pool. I captained the varsity swim team at Enloe High School, swam on its school-record 200-yard medley relay, and still swim with UNC Club Swimming.',
+    'Before computer science, my place was in the pool. I captained the varsity swim team at Enloe High School, swam on its school-record 200-yard medley relay, and today I swim with UNC Club Swimming.',
   ],
 }
 
@@ -31,20 +31,26 @@ export const moments: Moment[] = [
   {
     when: 'Jun – Jul 2026',
     title: 'AI intern',
-    where: 'Fucient Consulting, Raleigh, NC',
+    where: 'Fucient Consulting, Raleigh, NC',
     line: 'Wired LLM APIs into working exercises with secure key handling, and debugged alongside the other interns.',
   },
   {
     when: 'Class of 2028',
-    title: 'Computer science',
-    where: 'UNC Chapel Hill',
-    line: 'B.S. with a minor in data science, after an associate degree at Wake Tech.',
+    title: 'University of North Carolina at Chapel Hill',
+    where: 'B.S. in Computer Science',
+    line: 'Minor in Data Science',
+  },
+  {
+    when: 'Class of 2025',
+    title: 'Wake Technical Community College',
+    where: 'Associate in Science (A.S.)',
+    line: '60 credits transferred',
   },
   {
     when: 'Since 2021',
     title: 'Math tutor',
     where: 'Apex, NC',
-    line: 'Five years of grades 6–12 math, tailored to each student’s pace and gaps.',
+    line: 'Five years of grades 6–12 math, tailored to each student’s pace.',
   },
 ]
 

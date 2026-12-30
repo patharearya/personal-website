@@ -51,7 +51,7 @@ on the site must match its source.
 
 - Facts come from the résumé, or from the project's own repo for projects not
   on it (D18, D28). LinkedIn-only items stay off.
-- One page: a front page, Where I've been, five project rooms, Let's talk (D24).
+- One page: a front page, Where I've been, five project rooms, Let's connect (D24).
 - Phones and `prefers-reduced-motion` get simpler versions with the same
   content (D7).
 - Contact on the page: email, LinkedIn, GitHub, résumé. The phone number appears
