@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
-import { person, about, moments, projects } from '../src/content.ts'
+import { person, about, moments, photos, projects } from '../src/content.ts'
 import { roomCommand } from '../src/roomcmd.js'
 
 assert.equal(roomCommand('Make the room pink.').color, 'pink'); assert.equal(roomCommand('make the room constructor'), null); assert.equal(roomCommand('order a pizza'), null)
@@ -56,8 +56,17 @@ const tap = async () => {
   await p.waitForTimeout(800); const hint = await p.locator('.finder .hint').innerText(); if (!(parseInt(hint) > 0)) { bad++; console.log('FAIL phone taps found nothing') }
   await p.screenshot({ path: `${out}/finder-phone.jpg`, quality: 80, type: 'jpeg' }); await p.close(); console.log('done tap')
 }
+const album = async () => {
+  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto(url); await p.mouse.move(5, 5)
+  const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m) } }, cap = () => p.locator('.cap').innerText()
+  ok(await p.waitForFunction((c) => document.querySelector('.cap')?.textContent === c, photos[1].caption, { timeout: 6000 }).then(() => true, () => false), 'album did not move on by itself')
+  await p.locator('.pause').click(); await p.mouse.move(5, 5); await p.waitForTimeout(4500); ok(await cap() === photos[1].caption, 'album moved while paused')
+  const seen = []; for (const _ of photos) { await p.locator('.next').click(); await p.waitForTimeout(600); seen.push(await cap()) }
+  ok(new Set(seen).size === photos.length && seen.at(-1) === photos[1].caption, `album order: ${seen}`)
+  ok(await p.evaluate(() => [...document.querySelectorAll('.stack-of img')].every((i) => i.naturalWidth)), 'an album photo is missing'); await p.close(); console.log('done album')
+}
 const guard = (job) => job.catch((e) => { bad++; console.log('FAIL', e.message.split('\n').slice(0, 4).join(' '), e.stack.match(/check.mjs:\d+/)?.[0]) })
 // four pages at a time: more starves the GPU and gives false timeouts
-const jobs = [() => rooms('doors'), () => rooms('scout'), () => one(false), () => one(true), () => rooms('finder'), tap, () => one(false, true)]
+const jobs = [album, () => rooms('doors'), () => rooms('scout'), () => one(false), () => one(true), () => rooms('finder'), tap, () => one(false, true)]
 await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await guard(jobs.shift()()) }))
 await browser.close(); process.exit(bad ? 1 : 0)

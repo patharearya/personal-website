@@ -1,7 +1,7 @@
 import '@fontsource-variable/funnel-display'
 import './base.css'
 import './site.css'
-import { person, about, moments, projects, root, $, $$, links, contact, video, playInView, frames, reduced, clamp } from './shared.js'
+import { person, about, moments, photos, projects, root, $, $$, links, contact, video, playInView, frames, reduced, clamp } from './shared.js'
 import { roomCommand, PAINT } from './roomcmd.js'
 
 const COLOR = { scout: ['#7a55d1', '#fff'], voice: ['#0d6b38', '#fff'], aqua: ['#8fd3ff', '#04263f'], finder: ['#0a0f16', '#ffb36b'], agent: ['#2a2be0', '#fff'] }
@@ -16,13 +16,38 @@ const PROP = {
   agent: `<ol class="steps">${['Validate', 'Research', 'Screen', 'Critique', 'Decide'].map((s) => `<li>${s}</li>`).join('')}</ol><div class="row"><button class="btn" type="button">Run the five agents</button><p class="hint verdict" aria-live="polite">A sketch of the steps, not a live run.</p></div>`,
 }
 root.innerHTML = `<main><section class="front"><header><p>${person.seeking}</p><a href="${person.cv}" download>Résumé</a><a href="${person.github}" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:${person.email}">Email</a></header>
-<div class="hello"><div><h1>Arya <br>Pathare</h1><p class="lead">${about.lead}</p></div><img src="/media/arya.png" alt="Arya Pathare" width="440" height="410"></div>
+<div class="hello"><div><h1>Arya <br>Pathare</h1><p class="lead">${about.lead}</p></div><figure class="album"><div class="stack-of">${photos.map((p, i) => `<img ${i ? 'data-src' : 'src'}="/media/album/${p.file}.webp" alt="${p.alt}" width="${p.width}" height="1240">`).join('')}</div>
+<figcaption><span class="cap"></span><button type="button" class="pause">Pause</button><button type="button" class="next">Next photo</button><small>Pokémon © Nintendo / Creatures / GAME FREAK. Fan edits by me.</small></figcaption></figure></div>
 <nav class="doors" aria-label="Projects">${projects.map((p) => `<a class="door" href="#${p.id}" style="${css(p.id)}">${p.title}</a>`).join('')}</nav></section>
 <section class="room been" id="been" data-name="Where I’ve been"><h2>Where I’ve been</h2><p class="more">${about.more[0]}</p><ol>${moments.map((m) => `<li><h3>${m.title}</h3><p>${m.where}<br>${m.when}</p><p>${m.line}</p></li>`).join('')}</ol></section>
 ${projects.map((p, i) => `<section class="room ${p.id} ${i % 2 ? 'flip' : ''} ${p.title.length > 16 ? 'long' : ''}" data-name="${p.title}" id="${p.id}" style="${css(p.id)}">${p.id === 'finder' ? '<canvas class="river" aria-hidden="true"></canvas>' : p.id === 'aqua' ? '<div class="pins" aria-hidden="true"></div>' : ''}<div class="head"><h2>${p.title}</h2><div class="prop">${PROP[p.id]}</div></div>
 <div class="body">${video(p)}<div class="txt">${p.award ? `<p class="award">${p.award}</p>` : ''}<p class="claim">${p.claim}</p><p>${p.note}</p><p class="small">${p.stack}<br>${p.when}</p>${links(p)}</div></div></section>`).join('')}
 <section class="room end" id="contact" data-name="Let’s talk"><div><h2>Let’s talk.</h2><p class="seek">${person.seeking}</p></div><a class="mail" href="mailto:${person.email}">${person.email}</a><div class="foot">${contact()}<button class="btn" type="button">Copy email</button></div></section></main>`
 playInView()
+
+// ---- the album: the top print slides off and goes to the back
+{
+  const album = $('.album'), pile = $('.stack-of'), prints = $$('img', pile), pause = $('.pause'), TILT = [-1.5, 2.5, -3.5, 3, -2.5, 3.5], SLIDE = 420, HOLD = 1500 - SLIDE // a new photo every 1.5s, slide included
+  let top = 0, since = performance.now(), busy = false, paused = false
+  const lay = () => { prints.forEach((p, i) => { const d = (i - top + prints.length) % prints.length; p.style.cssText = `z-index:${prints.length - d};opacity:${d < 3 ? 1 : 0};rotate:${d ? TILT[i] * 1.6 : TILT[i] * 0.5}deg;scale:${1 - Math.min(d, 3) * 0.02}`; p.ariaHidden = d ? 'true' : 'false' }); $('.cap').textContent = photos[top].caption }
+  const next = async () => {
+    const to = prints[(top + 1) % prints.length]
+    if (busy || !to.complete || !to.naturalWidth) return
+    busy = true
+    if (!reduced) await prints[top].animate([{ translate: '0 0' }, { translate: '55% -6%', rotate: '14deg', opacity: 0 }], { duration: SLIDE, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' }).finished
+    top = (top + 1) % prints.length; lay(); since = performance.now(); busy = false
+  }
+  lay()
+  const load = () => prints.forEach((p) => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src } }) // after the first print, so it is never held up
+  if (document.readyState === 'complete') load(); else addEventListener('load', load)
+  pile.onclick = next; $('.next').onclick = next
+  if (reduced) pause.remove()
+  else {
+    pause.onclick = () => { paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; since = performance.now() }
+    const hovered = () => pile.matches(':hover') && matchMedia('(hover: hover)').matches
+    setInterval(() => { if (paused || document.hidden || scrollY > innerHeight / 2 || hovered() || album.querySelector(':focus-visible')) since = performance.now(); else if (performance.now() - since > HOLD) next() }, 40)
+  }
+}
 
 // ---- moving between rooms: the colour you pick floods the screen, and you are in it
 const front = $('.front'), rooms = [front, ...$$('.room')]

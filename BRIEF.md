@@ -44,7 +44,7 @@ Voronoi cell net, and a tiled competition pool with lane lines.
 | D20 | Look | ~~Calm and dark, muted gold accent. One continuous interactive WebGL artwork (pool caustics + a gold lane rope) that changes with scroll.~~ Superseded by D24. |
 | D21 | Projects | ~~Sideways strip on a slight 3D curve, scroll-driven, snaps per slide. Media, name, a line or two. No stat counters or number-line charts.~~ Superseded by D26. Still no stat counters. |
 | D22 | Tone | About Arya and the projects, not a resume replica. NHS chapter president and languages lines removed. |
-| D23 | Portrait | ~~Arya's own photo (supplied 2026-10-23), cut out and duotoned into the pool palette, right of the About text, screen-blended into the water. Resolves D12. Origin embedded in `public/media/arya.png`.~~ Superseded by D24: a colour cut-out on the front page. |
+| D23 | Portrait | ~~Arya's own photo (supplied 2026-10-23), cut out and duotoned into the pool palette, right of the About text, screen-blended into the water. Resolves D12. Origin embedded in `public/media/arya.png`.~~ Superseded by D31; the file is deleted. |
 
 ## Five rooms, 2026-12-30
 
@@ -60,6 +60,7 @@ kept on the local branch `portfolio-versions`; version 11 became the site.
 | D28 | Scout | Included although it isn't on the résumé. Its facts come from its own repo. |
 | D29 | Phone number | May stay in the downloadable résumé. Still not shown on the page itself. |
 | D30 | ECHO reference | Dropped, and its notes, video and frames deleted. |
+| D31 | Front page photos | An album of six of Arya's own photos, each with a Pokémon Arya edited in, shuffling every 1.5 seconds. Replaces the cut-out portrait. Originals are kept outside this public repo. |
 
 ## Still open
 

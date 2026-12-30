@@ -1,6 +1,6 @@
 import * as c from './content.ts'
 
-export const { person, about, moments, projects } = c
+export const { person, about, moments, photos, projects } = c
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const root = document.getElementById('root')
 export const $ = (s, r = document) => r.querySelector(s)

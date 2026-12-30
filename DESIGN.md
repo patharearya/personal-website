@@ -75,7 +75,7 @@ disagree, the code is right and this file needs updating.
 
 ## Overview
 
-**Five rooms.** The front page is white: a very large name, a photo, one
+**Five rooms.** The front page is white: a very large name, a photo album, one
 paragraph and five coloured doors. Each door opens a full-screen room in that
 project's colour. Each room has one thing to play with, taken from how the
 project itself behaves.
@@ -121,7 +121,7 @@ One face, Funnel Display Variable, self-hosted through Fontsource.
 ## Layout
 
 - **Front:** a top line (what Arya is looking for, Résumé, GitHub, Email), then
-  the name and paragraph beside the photo, then the row of doors.
+  the name and paragraph beside the photo album, then the row of doors.
 - **Room:** the title sits beside its toy. Below are the 16:9 video and the
   text: award if there is one, claim, note, stack, date, links. Every second
   project room is mirrored.
@@ -131,7 +131,7 @@ One face, Funnel Display Variable, self-hosted through Fontsource.
 - **Tabs:** colour tabs on the right edge, one per room. The current one is
   longest, and hovering or focusing shows the name. Rooms keep 5.5rem clear
   for them.
-- **Phones (860px and below):** one column, photo first, doors stacked, no tabs
+- **Phones (860px and below):** one column, album first, doors stacked, no tabs
   and no pinning.
 - **Short laptops (up to 820px tall):** the Excel Voice examples tighten so the
   room still fits.
@@ -139,8 +139,10 @@ One face, Funnel Display Variable, self-hosted through Fontsource.
 ## Shapes and depth
 
 - Rooms, doors, tabs and award labels have square corners. Buttons, inputs and
-  videos use 6px. Scout's speech bubble uses 16px with one 3px corner.
-- The only shadow is the soft one a pinned room casts on the room beneath it.
+  videos use 6px. Album prints use 3px, with an 8px white border. Scout's speech
+  bubble uses 16px with one 3px corner.
+- Only two things cast a shadow: a pinned room on the room beneath it, and the
+  album prints.
 - Rules are thick when used at all: 5px above each item in Where I've been.
 
 ## Motion
@@ -150,10 +152,13 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Flood:** clicking a door or tab grows its colour to fill the screen in
   0.56s. The room's parts then rise 70px into place, 55ms apart.
 - **Doors** widen on hover or focus. **Tabs** lengthen.
+- **Album:** every 1.5 seconds the top print slides off to the right in 0.42s and
+  goes to the back. It holds while hovered, paused, off screen or in a hidden tab.
 - **Videos** open from a cropped window as the room arrives, where the browser
   supports scroll-driven animation. They play only while in view.
 - **Reduced motion:** no flood, no loops, no autoplay. Doors and tabs jump
-  straight to the room, videos show controls, and every toy still works.
+  straight to the room, videos show controls, the album changes only on a click,
+  and every toy still works.
 
 ## The toys
 
@@ -172,7 +177,10 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Links:** always underlined, 1px, thickening to 2px on hover. Links to other
   sites in the rooms carry a small arrow and open in a new tab.
 - **Focus:** a 3px outline in the current text colour.
-- **Photo:** `public/media/arya.png`, a colour cut-out standing on the doors.
+- **Photo album:** a stack of six tilted prints, the next two showing behind.
+  Below it are the caption, Pause, Next photo and the Pokémon credit line. Photos
+  are in `public/media/album/`; their order, captions and alt text are in
+  `src/content.ts`. Clicking the stack also moves on.
 
 ## Do
 
@@ -180,6 +188,8 @@ The house ease is `cubic-bezier(0.16, 1, 0.3, 1)`.
   really behaves.
 - Check text contrast is at least 4.5:1 before using a colour pair.
 - Keep doors plain: name and colour only.
+- Show album photos whole and unretouched. Arya edited a Pokémon into each one, so
+  cropping could cut it off. Keep the credit line with them.
 - Keep the Finder's wording positive. Touching a dot is a find, not a rejection.
 
 ## Don't

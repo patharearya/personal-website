@@ -48,6 +48,18 @@ export const moments: Moment[] = [
   },
 ]
 
+// The front page album, in order. Arya's own photos and edits.
+export type Photo = { file: string; caption: string; alt: string; width: number }
+
+export const photos: Photo[] = [
+  { file: 'milotic', caption: 'On the pier with Milotic', alt: 'Arya leaning on a pier railing at sunset, with Milotic rising from the water behind.', width: 698 },
+  { file: 'magikarp', caption: 'Fishing with Magikarp', alt: 'Arya fishing knee-deep in a river, smiling, with Magikarp floating just behind.', width: 930 },
+  { file: 'weavile', caption: 'Skiing with Weavile', alt: 'Arya on skis on a snowy summit, with Weavile crouched alongside.', width: 930 },
+  { file: 'magnezone', caption: 'Suited up with Magnezone', alt: 'Arya in a white suit at a railing at sunset, looking out at Magnezone hovering over the trees.', width: 930 },
+  { file: 'torterra', caption: 'Hiking with Torterra', alt: 'Arya walking towards the hills at dusk beside Torterra.', width: 698 },
+  { file: 'altaria', caption: 'Sky-watching with Altaria', alt: 'Arya looking up at Altaria drifting through sunset clouds.', width: 698 },
+]
+
 export type Link = { label: string; href: string }
 
 export type Project = {
